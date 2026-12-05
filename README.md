@@ -1,59 +1,101 @@
-# EshopAdmin
+# eShop Admin
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.24.
+Административное веб-приложение для управления каталогом интернет-магазина eShop.
 
-## Development server
+## Функциональность
 
-To start a local development server, run:
+- Просмотр и добавление брендов.
+- Просмотр и добавление типов товаров.
+- Просмотр и добавление товаров.
+- Валидация вводимых данных.
+- Постраничное отображение списка товаров.
+- Взаимодействие с серверной частью eShop через API Gateway.
+
+## Используемые технологии
+
+- Angular 21
+- TypeScript
+- HTML, CSS
+- Angular Reactive Forms
+- Angular HttpClient
+- REST API
+- eShop, ASP.NET Core
+- Aspire, Docker
+- PostgreSQL
+
+## Запуск приложения
+
+### 1. Запуск eShop
+
+Перейти в корневую папку проекта eShop и выполнить:
 
 ```bash
-ng serve
+aspire run
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Дождаться запуска всех необходимых ресурсов в Aspire Dashboard.
 
-## Code scaffolding
+### 2. Установка зависимостей
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Перейти в папку eshop-admin и выполнить:
 
 ```bash
-ng generate component component-name
+npm ci
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### 3. Настройка подключения к API
+
+В Aspire Dashboard найти ресурс mobile-bff и скопировать его HTTP-адрес.
+
+В файле proxy.conf.json указать соответствующий адрес в параметре target:
+
+```json
+{
+  "/api/**": {
+    "target": "http://localhost:59495",
+    "secure": false,
+    "changeOrigin": true
+  }
+}
+```
+
+Порт mobile-bff может отличаться при разных запусках eShop.
+
+При необходимости также изменить адрес интернет-магазина в файле src/app/app.html.
+
+### 4. Запуск Angular-приложения
 
 ```bash
-ng generate --help
+ng serve --proxy-config proxy.conf.json
 ```
 
-## Building
+Административное приложение будет доступно по адресу:
 
-To build the project run:
+http://localhost:4200
+
+## Сборка приложения
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Результат сборки сохраняется в папке dist/eshop-admin.
 
-## Running unit tests
+## Взаимодействие с серверной частью
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Приложение использует API Gateway (mobile-bff) для отправки запросов к микросервису Catalog.API.
 
-```bash
-ng test
-```
+Используется версия API 1.0.
 
-## Running end-to-end tests
+| Метод | URL | Назначение |
+|---|---|---|
+| GET | /api/catalog/catalogbrands | Получение брендов |
+| POST | /api/catalog/catalogbrands | Добавление бренда |
+| GET | /api/catalog/catalogtypes | Получение типов товаров |
+| POST | /api/catalog/catalogtypes | Добавление типа товара |
+| GET | /api/catalog/items | Получение товаров |
+| POST | /api/catalog/items | Добавление товара |
 
-For end-to-end (e2e) testing, run:
+К запросам добавляется параметр api-version=1.0.
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Для добавления брендов и типов товаров необходима расширенная серверная часть eShop, реализующая соответствующие POST-методы.
