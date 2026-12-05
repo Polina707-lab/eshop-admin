@@ -1,0 +1,59 @@
+<h2>Управление типами товаров</h2>
+
+<section class="form-card">
+
+  <h3>Добавление нового типа товара</h3>
+
+  <form (ngSubmit)="addType()">
+
+    <label for="typeName">Название типа товара</label>
+
+    <input
+      id="typeName"
+      type="text"
+      [formControl]="typeName"
+      placeholder="Введите название типа товара"
+    >
+
+    @if (typeName.invalid && typeName.touched) {
+      <p class="error">Введите название типа товара</p>
+    }
+
+    <button
+      type="submit"
+      [disabled]="typeName.invalid || !typeName.value.trim() || saving()"
+    >
+      {{ saving() ? 'Добавление...' : 'Добавить тип товара' }}
+    </button>
+
+  </form>
+
+  @if (success()) {
+    <p class="success">{{ success() }}</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+</section>
+
+<h3>Существующие типы товаров ({{ types().length }})</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Название типа товара</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (type of types(); track type.id) {
+      <tr>
+        <td>{{ type.id }}</td>
+        <td>{{ type.type }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

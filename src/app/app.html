@@ -1,0 +1,37 @@
+<header>
+  <div class="header-content">
+
+    <div class="logo">
+      <span class="logo-name">AdventureWorks</span>
+      <span class="logo-subtitle">Панель администратора</span>
+    </div>
+
+    <nav>
+      <a routerLink="/brands" routerLinkActive="active">
+        Бренды
+      </a>
+
+      <a routerLink="/types" routerLinkActive="active">
+        Типы товаров
+      </a>
+
+      <a routerLink="/products" routerLinkActive="active">
+        Товары
+      </a>
+    </nav>
+
+    <a
+      class="store-link"
+      href="https://localhost:7298"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Интернет-магазин ↗
+    </a>
+
+  </div>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

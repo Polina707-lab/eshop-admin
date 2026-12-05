@@ -1,0 +1,193 @@
+<h2>Управление товарами</h2>
+
+<section class="form-card">
+
+  <h3>Добавление нового товара</h3>
+
+  <form [formGroup]="productForm" (ngSubmit)="addProduct()">
+
+    <div class="form-grid">
+
+      <div class="form-field">
+        <label for="name">Название товара *</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Введите название"
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="price">Цена *</label>
+        <input
+          id="price"
+          type="number"
+          formControlName="price"
+          min="0.01"
+          step="0.01"
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="brand">Бренд *</label>
+
+        <select id="brand" formControlName="catalogBrandId">
+          <option [ngValue]="0">Выберите бренд</option>
+
+          @for (brand of brands(); track brand.id) {
+            <option [ngValue]="brand.id">
+              {{ brand.brand }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="type">Тип товара *</label>
+
+        <select id="type" formControlName="catalogTypeId">
+          <option [ngValue]="0">Выберите тип товара</option>
+
+          @for (type of types(); track type.id) {
+            <option [ngValue]="type.id">
+              {{ type.type }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="form-field full-width">
+        <label for="description">Описание</label>
+
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="4"
+          placeholder="Введите описание товара"
+        ></textarea>
+      </div>
+
+      <div class="form-field full-width">
+        <label for="picture">Имя файла изображения</label>
+
+        <input
+          id="picture"
+          type="text"
+          formControlName="pictureFileName"
+          placeholder="Например, 88.webp"
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="stock">Количество на складе *</label>
+
+        <input
+          id="stock"
+          type="number"
+          formControlName="availableStock"
+          min="0"
+          step="1"
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="restock">Порог пополнения *</label>
+
+        <input
+          id="restock"
+          type="number"
+          formControlName="restockThreshold"
+          min="0"
+          step="1"
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="maxStock">Максимальный запас *</label>
+
+        <input
+          id="maxStock"
+          type="number"
+          formControlName="maxStockThreshold"
+          min="1"
+          step="1"
+        >
+      </div>
+
+    </div>
+
+    <p class="hint">* — обязательные поля</p>
+
+    <button
+      type="submit"
+      [disabled]="productForm.invalid || saving()"
+    >
+      {{ saving() ? 'Добавление...' : 'Добавить товар' }}
+    </button>
+
+  </form>
+
+  @if (success()) {
+    <p class="success">{{ success() }}</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+</section>
+
+<h3>Существующие товары ({{ totalCount() }})</h3>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Бренд</th>
+        <th>Тип</th>
+        <th>Цена ($)</th>
+        <th>На складе</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (product of products(); track product.id) {
+        <tr>
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ getBrandName(product.catalogBrandId) }}</td>
+          <td>{{ getTypeName(product.catalogTypeId) }}</td>
+          <td>{{ product.price.toFixed(2) }}</td>
+          <td>{{ product.availableStock }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="pagination">
+
+  <button
+    type="button"
+    (click)="previousPage()"
+    [disabled]="pageIndex() === 0"
+  >
+    Назад
+  </button>
+
+  <span>
+    Страница {{ pageIndex() + 1 }} из {{ totalPages() }}
+  </span>
+
+  <button
+    type="button"
+    (click)="nextPage()"
+    [disabled]="pageIndex() + 1 >= totalPages()"
+  >
+    Вперёд
+  </button>
+
+</div>

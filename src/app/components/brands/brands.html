@@ -1,0 +1,59 @@
+<h2>Управление брендами</h2>
+
+<section class="form-card">
+
+  <h3>Добавление нового бренда</h3>
+
+  <form (ngSubmit)="addBrand()">
+
+    <label for="brandName">Название бренда</label>
+
+    <input
+      id="brandName"
+      type="text"
+      [formControl]="brandName"
+      placeholder="Введите название бренда"
+    >
+
+    @if (brandName.invalid && brandName.touched) {
+      <p class="error">Введите название бренда</p>
+    }
+
+    <button
+      type="submit"
+      [disabled]="brandName.invalid || !brandName.value.trim() || saving()"
+    >
+      {{ saving() ? 'Добавление...' : 'Добавить бренд' }}
+    </button>
+
+  </form>
+
+  @if (success()) {
+    <p class="success">{{ success() }}</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+</section>
+
+<h3>Существующие бренды ({{ brands().length }})</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Название бренда</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (brand of brands(); track brand.id) {
+      <tr>
+        <td>{{ brand.id }}</td>
+        <td>{{ brand.brand }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
